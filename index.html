@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Abel Atilaw — Technical Project Manager Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+/* ─── THEME VARIABLES ─────────────────────────────────────────── */
+:root {
+  --bg-primary:   #0d1117;
+  --bg-secondary: #161b22;
+  --bg-card:      #1c2230;
+  --bg-hover:     #232b3e;
+  --border:       #30363d;
+  --border-light: #21262d;
+  --text-primary: #e6edf3;
+  --text-secondary:#8b949e;
+  --text-muted:   #484f58;
+  --teal:         #00e5c3;
+  --teal-dim:     #00b89a;
+  --teal-glow:    rgba(0,229,195,0.15);
+  --amber:        #f0a500;
+  --amber-dim:    #c7880d;
+  --amber-glow:   rgba(240,165,0,0.12);
+  --red:          #f85149;
+  --green:        #3fb950;
+  --purple:       #a371f7;
+  --shadow-card:  0 4px 24px rgba(0,0,0,0.4);
+  --shadow-hover: 0 8px 40px rgba(0,229,195,0.1);
+  --radius:       12px;
+  --radius-sm:    8px;
+  --transition:   0.25s ease;
+  --chart-grid:   rgba(255,255,255,0.06);
+  --chart-tick:   #8b949e;
+}
+body.light {
+  --bg-primary:   #f5f7fa;
+  --bg-secondary: #eef1f6;
+  --bg-card:      #ffffff;
+  --bg-hover:     #f0f4f8;
+  --border:       #d0d7de;
+  --border-light: #e1e8ef;
+  --text-primary: #1a1f2e;
+  --text-secondary:#57606a;
+  --text-muted:   #9ca3af;
+  --teal:         #00897b;
+  --teal-dim:     #006a5e;
+  --teal-glow:    rgba(0,137,123,0.1);
+  --amber:        #d97706;
+  --amber-dim:    #b45309;
+  --amber-glow:   rgba(217,119,6,0.08);
+  --red:          #cf222e;
+  --green:        #1a7f37;
+  --purple:       #8250df;
+  --shadow-card:  0 2px 12px rgba(0,0,0,0.08);
+  --shadow-hover: 0 6px 24px rgba(0,137,123,0.12);
+  --chart-grid:   rgba(0,0,0,0.06);
+  --chart-tick:   #57606a;
+}
+
+/* ─── RESET & BASE ────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  transition: background var(--transition), color var(--transition);
+  overflow-x: hidden;
+}
+a { color: var(--teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+img { max-width: 100%; }
+
+/* ─── SCROLLBAR ──────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ─── HEADER ─────────────────────────────────────────────────── */
+.header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(13,17,23,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-light);
+  padding: 0 24px;
+  height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background var(--transition), border-color var(--transition);
+}
+body.light .header { background: rgba(245,247,250,0.9); }
+.header-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.header-logo span { color: var(--teal); }
+.header-nav {
+  display: flex; gap: 4px; align-items: center;
+  flex-wrap: wrap;
+}
+.nav-pill {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  padding: 5px 12px;
+  border-radius: 20px;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+.nav-pill:hover, .nav-pill.active {
+  color: var(--teal);
+  border-color: var(--teal);
+  background: var(--teal-glow);
+}
+.header-right { display: flex; align-items: center; gap: 12px; }
+
+/* ─── THEME TOGGLE ───────────────────────────────────────────── */
+.theme-toggle {
+  width: 48px; height: 26px;
+  background: var(--bg-hover);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  position: relative;
+  display: flex; align-items: center;
+  padding: 0 4px;
+  transition: background var(--transition), border-color var(--transition);
+  flex-shrink: 0;
+}
+.toggle-knob {
+  width: 18px; height: 18px;
+  background: var(--teal);
+  border-radius: 50%;
+  position: absolute;
+  left: 4px;
+  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), background var(--transition);
+  display: flex; align-items: center; justify-content: center;
+}
+body.light .toggle-knob { transform: translateX(22px); background: var(--amber); }
+.toggle-icon {
+  font-size: 10px; line-height: 1;
+  position: absolute;
+  transition: opacity 0.2s;
+}
+.icon-moon { right: 6px; opacity: 1; }
+.icon-sun  { left: 6px;  opacity: 0; }
+body.light .icon-moon { opacity: 0; }
+body.light .icon-sun  { opacity: 1; }
+
+/* ─── CTA BUTTON ─────────────────────────────────────────────── */
+.cta-btn {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  padding: 7px 16px;
+  background: var(--teal);
+  color: #0d1117;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: background var(--transition), transform var(--transition);
+  white-space: nowrap;
+}
+.cta-btn:hover { background: var(--teal-dim); transform: translateY(-1px); }
+
+/* ─── SECTIONS ───────────────────────────────────────────────── */
+.section { display: none; animation: fadeIn 0.4s ease; }
+.section.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ─── HOME SECTION ───────────────────────────────────────────── */
+.hero {
+  max-width: 1100px; margin: 0 auto;
+  padding: 80px 24px 60px;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'DM Mono', monospace; font-size: 0.72rem;
+  color: var(--teal); border: 1px solid var(--teal);
+  padding: 5px 14px; border-radius: 20px;
+  margin-bottom: 28px;
+  background: var(--teal-glow);
+}
+.hero-badge::before { content: '●'; font-size: 8px; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.4rem, 5.5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 20px;
+}
+.hero-title .accent { color: var(--teal); }
+.hero-title .amber  { color: var(--amber); }
+.hero-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  line-height: 1.7;
+  margin-bottom: 36px;
+}
+.hero-meta {
+  display: flex; flex-wrap: wrap; gap: 20px;
+  margin-bottom: 40px;
+}
+.hero-meta-item {
+  display: flex; align-items: center; gap: 8px;
+  font-family: 'DM Mono', monospace; font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+.hero-meta-item svg { color: var(--teal); flex-shrink: 0; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-primary {
+  font-family: 'DM Mono', monospace; font-size: 0.85rem;
+  padding: 12px 28px; border-radius: var(--radius-sm);
+  background: var(--teal); color: #0d1117; font-weight: 500;
+  transition: all var(--transition);
+  border: 2px solid var(--teal);
+}
+.btn-primary:hover { background: var(--teal-dim); border-color: var(--teal-dim); transform: translateY(-2px); box-shadow: 0 8px 20px var(--teal-glow); }
+.btn-outline {
+  font-family: 'DM Mono', monospace; font-size: 0.85rem;
+  padding: 12px 28px; border-radius: var(--radius-sm);
+  background: transparent; color: var(--text-primary); font-weight: 500;
+  border: 2px solid var(--border);
+  transition: all var(--transition);
+}
+.btn-outline:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-2px); }
+
+/* ─── STATS STRIP ────────────────────────────────────────────── */
+.stats-strip {
+  max-width: 1100px; margin: 0 auto 60px;
+  padding: 0 24px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 16px;
+}
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 20px;
+  transition: all var(--transition);
+}
+.stat-card:hover { border-color: var(--teal); box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+.stat-value {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem; font-weight: 800;
+  color: var(--teal); line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-label {
+  font-size: 0.82rem; color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* ─── SKILLS SECTION ─────────────────────────────────────────── */
+.skills-grid {
+  max-width: 1100px; margin: 0 auto 60px;
+  padding: 0 24px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 20px;
+}
+.skill-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: all var(--transition);
+}
+.skill-card:hover { border-color: var(--teal); box-shadow: var(--shadow-hover); }
+.skill-card-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 18px;
+}
+.skill-icon {
+  width: 40px; height: 40px;
+  background: var(--teal-glow);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; flex-shrink: 0;
+}
+.skill-card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.95rem; font-weight: 700;
+  color: var(--text-primary);
+}
+.skill-bars { display: flex; flex-direction: column; gap: 10px; }
+.skill-bar-row { display: flex; flex-direction: column; gap: 4px; }
+.skill-bar-label {
+  display: flex; justify-content: space-between;
+  font-family: 'DM Mono', monospace; font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+.skill-bar-track {
+  height: 6px; background: var(--bg-hover);
+  border-radius: 3px; overflow: hidden;
+}
+.skill-bar-fill {
+  height: 100%; border-radius: 3px;
+  background: var(--teal);
+  width: 0;
+  transition: width 1s cubic-bezier(0.4,0,0.2,1);
+}
+.skill-bar-fill.amber { background: var(--amber); }
+.skill-bar-fill.purple { background: var(--purple); }
+
+/* ─── CERTS ──────────────────────────────────────────────────── */
+.certs-section {
+  max-width: 1100px; margin: 0 auto 60px;
+  padding: 0 24px;
+}
+.section-label {
+  font-family: 'DM Mono', monospace; font-size: 0.72rem;
+  color: var(--teal); letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.certs-grid {
+  display: flex; flex-wrap: wrap; gap: 10px;
+}
+.cert-tag {
+  font-family: 'DM Mono', monospace; font-size: 0.75rem;
+  padding: 7px 14px; border-radius: 6px;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  transition: all var(--transition);
+}
+.cert-tag:hover { border-color: var(--amber); color: var(--amber); }
+
+/* ─── PORTFOLIO GRID ─────────────────────────────────────────── */
+.portfolio-section {
+  max-width: 1100px; margin: 0 auto 80px;
+  padding: 0 24px;
+}
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px,1fr));
+  gap: 20px;
+}
+.portfolio-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: all var(--transition);
+  cursor: pointer;
+}
+.portfolio-card:hover { border-color: var(--teal); box-shadow: var(--shadow-hover); transform: translateY(-3px); }
+.card-thumb {
+  height: 6px;
+  background: linear-gradient(90deg, var(--teal), var(--purple));
+}
+.card-thumb.amber { background: linear-gradient(90deg, var(--amber), var(--red)); }
+.card-thumb.green { background: linear-gradient(90deg, var(--green), var(--teal)); }
+.card-body { padding: 22px; }
+.card-tag {
+  font-family: 'DM Mono', monospace; font-size: 0.68rem;
+  color: var(--teal); text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+.card-title {
+  font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+  color: var(--text-primary); margin-bottom: 8px; line-height: 1.3;
+}
+.card-desc {
+  font-size: 0.83rem; color: var(--text-secondary);
+  line-height: 1.6; margin-bottom: 16px;
+}
+.card-metrics {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  padding-top: 14px; border-top: 1px solid var(--border-light);
+}
+.card-metric {
+  font-family: 'DM Mono', monospace; font-size: 0.72rem;
+  color: var(--text-muted);
+}
+.card-metric strong { color: var(--teal); }
+.card-metric.amber strong { color: var(--amber); }
+
+/* ─── PIECE SECTIONS ─────────────────────────────────────────── */
+.piece {
+  max-width: 960px; margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+.piece-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'DM Mono', monospace; font-size: 0.75rem;
+  color: var(--text-secondary); margin-bottom: 32px;
+  border: 1px solid var(--border); padding: 6px 14px;
+  border-radius: 6px; transition: all var(--transition);
+}
+.piece-back:hover { border-color: var(--teal); color: var(--teal); }
+.piece-eyebrow {
+  font-family: 'DM Mono', monospace; font-size: 0.72rem;
+  color: var(--teal); text-transform: uppercase; letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+.piece-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 800; letter-spacing: -0.02em;
+  line-height: 1.15; margin-bottom: 16px;
+}
+.piece-subtitle {
+  font-size: 1rem; color: var(--text-secondary);
+  line-height: 1.7; max-width: 680px; margin-bottom: 36px;
+}
+.piece-divider {
+  height: 2px; width: 60px;
+  background: linear-gradient(90deg, var(--teal), transparent);
+  margin-bottom: 40px;
+}
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 32px; }
+@media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 32px; }
+@media (max-width: 700px) { .grid-3 { grid-template-columns: 1fr; } }
+
+/* ─── PIECE COMPONENTS ───────────────────────────────────────── */
+.info-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px;
+}
+.info-card-label {
+  font-family: 'DM Mono', monospace; font-size: 0.68rem;
+  color: var(--teal); text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+.info-card-value { font-size: 0.88rem; color: var(--text-primary); line-height: 1.6; }
+.mono-block {
+  background: var(--bg-secondary); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px;
+  font-family: 'DM Mono', monospace; font-size: 0.8rem;
+  color: var(--text-secondary); line-height: 1.8;
+  margin-bottom: 24px;
+}
+.mono-block .k  { color: var(--teal); }
+.mono-block .v  { color: var(--text-primary); }
+.mono-block .c  { color: var(--text-muted); font-style: italic; }
+.mono-block .am { color: var(--amber); }
+.section-heading {
+  font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+  color: var(--text-primary); margin-bottom: 16px;
+  padding-bottom: 8px; border-bottom: 1px solid var(--border-light);
+}
+.table-wrap { overflow-x: auto; margin-bottom: 28px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+th {
+  font-family: 'DM Mono', monospace; font-size: 0.7rem;
+  text-transform: uppercase; letter-spacing: 0.07em;
+  color: var(--text-muted); padding: 10px 14px;
+  text-align: left; border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+td { padding: 11px 14px; border-bottom: 1px solid var(--border-light); color: var(--text-secondary); vertical-align: top; }
+tr:hover td { background: var(--bg-hover); }
+.badge {
+  display: inline-block; padding: 3px 9px; border-radius: 4px;
+  font-family: 'DM Mono', monospace; font-size: 0.68rem; font-weight: 500;
+}
+.badge-green  { background: rgba(63,185,80,0.15);  color: var(--green);  }
+.badge-amber  { background: rgba(240,165,0,0.15);  color: var(--amber);  }
+.badge-red    { background: rgba(248,81,73,0.15);   color: var(--red);    }
+.badge-teal   { background: var(--teal-glow);       color: var(--teal);   }
+.badge-purple { background: rgba(163,113,247,0.15); color: var(--purple); }
+.progress-row {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 10px;
+}
+.progress-label { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--text-secondary); min-width: 140px; }
+.progress-track { flex: 1; height: 8px; background: var(--bg-hover); border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 4px; width: 0; transition: width 1.1s cubic-bezier(0.4,0,0.2,1); }
+.progress-pct { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--text-muted); min-width: 36px; text-align: right; }
+.chart-box {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px;
+  margin-bottom: 28px; position: relative;
+}
+.chart-box canvas { max-height: 280px; }
+.chart-title { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 18px; }
+.insight-box {
+  background: var(--teal-glow); border: 1px solid var(--teal);
+  border-radius: var(--radius); padding: 18px 20px; margin-bottom: 24px;
+}
+.insight-box p { font-size: 0.88rem; color: var(--text-primary); line-height: 1.65; }
+.insight-box strong { color: var(--teal); }
+.warning-box {
+  background: var(--amber-glow); border: 1px solid var(--amber);
+  border-radius: var(--radius); padding: 18px 20px; margin-bottom: 24px;
+}
+.warning-box p { font-size: 0.88rem; color: var(--text-primary); line-height: 1.65; }
+.warning-box strong { color: var(--amber); }
+.checklist { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+.checklist li {
+  font-size: 0.85rem; color: var(--text-secondary);
+  padding: 10px 14px; background: var(--bg-card);
+  border: 1px solid var(--border-light); border-radius: var(--radius-sm);
+  display: flex; align-items: flex-start; gap: 10px;
+}
+.checklist li::before { content: '✓'; color: var(--teal); font-family: 'DM Mono', monospace; font-size: 0.8rem; flex-shrink: 0; margin-top: 1px; }
+.checklist li.warn::before { content: '!'; color: var(--amber); }
+.timeline { display: flex; flex-direction: column; gap: 0; margin-bottom: 28px; }
+.tl-item { display: flex; gap: 16px; }
+.tl-spine {
+  display: flex; flex-direction: column; align-items: center;
+  flex-shrink: 0; width: 32px;
+}
+.tl-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--teal); flex-shrink: 0; margin-top: 4px; }
+.tl-dot.amber { background: var(--amber); }
+.tl-line { width: 2px; flex: 1; background: var(--border); margin: 4px 0; min-height: 20px; }
+.tl-content { padding-bottom: 24px; flex: 1; }
+.tl-label { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--text-muted); margin-bottom: 4px; }
+.tl-title { font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+.tl-desc  { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55; }
+.two-col-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 24px; }
+@media (max-width: 640px) { .two-col-list { grid-template-columns: 1fr; } }
+.two-col-list li {
+  font-size: 0.83rem; color: var(--text-secondary); list-style: none;
+  padding: 8px 12px; background: var(--bg-card);
+  border: 1px solid var(--border-light); border-radius: var(--radius-sm);
+  display: flex; gap: 8px;
+}
+.two-col-list li::before { content: '→'; color: var(--teal); flex-shrink: 0; }
+
+/* ─── SPRINT SECTION ─────────────────────────────────────────── */
+.sprint-velocity {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 12px; margin-bottom: 28px;
+}
+.velocity-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px;
+  text-align: center;
+}
+.velocity-num {
+  font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800;
+  color: var(--teal); line-height: 1;
+}
+.velocity-label { font-size: 0.75rem; color: var(--text-secondary); margin-top: 4px; }
+
+/* ─── AUDIT NAV ──────────────────────────────────────────────── */
+.audit-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+.audit-nav-item {
+  font-family: 'DM Mono', monospace; font-size: 0.75rem;
+  padding: 8px 16px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); color: var(--text-secondary);
+  transition: all var(--transition);
+}
+.audit-nav-item:hover, .audit-nav-item.active {
+  border-color: var(--teal); color: var(--teal); background: var(--teal-glow);
+}
+.audit-area { display: none; }
+.audit-area.active { display: block; animation: fadeIn 0.3s ease; }
+
+/* ─── RISK MATRIX ────────────────────────────────────────────── */
+.risk-matrix {
+  display: grid; grid-template-columns: repeat(5,1fr); gap: 4px;
+  margin-bottom: 28px;
+}
+.rm-cell {
+  aspect-ratio: 1; border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Mono', monospace; font-size: 0.68rem;
+  font-weight: 500; text-align: center;
+}
+.rm-critical { background: rgba(248,81,73,0.6); color: #fff; }
+.rm-high     { background: rgba(240,165,0,0.5); color: #fff; }
+.rm-medium   { background: rgba(163,113,247,0.35); color: var(--text-primary); }
+.rm-low      { background: rgba(63,185,80,0.25); color: var(--text-primary); }
+.rm-blank    { background: var(--bg-card); border: 1px solid var(--border-light); }
+
+/* ─── AI SECTION ─────────────────────────────────────────────── */
+.ai-pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 16px; margin-bottom: 32px; }
+.ai-pillar {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px;
+  transition: all var(--transition);
+}
+.ai-pillar:hover { border-color: var(--purple); box-shadow: 0 6px 24px rgba(163,113,247,0.1); }
+.ai-pillar-num {
+  font-family: 'DM Mono', monospace; font-size: 2rem; font-weight: 300;
+  color: var(--border); line-height: 1; margin-bottom: 12px;
+}
+.ai-pillar-title { font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; }
+.ai-pillar-desc  { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6; }
+
+/* ─── RADAR CHART CONTAINER ──────────────────────────────────── */
+.radar-wrap { max-width: 400px; margin: 0 auto; }
+
+/* ─── FOOTER ─────────────────────────────────────────────────── */
+.footer {
+  border-top: 1px solid var(--border-light);
+  padding: 32px 24px;
+  text-align: center;
+  font-family: 'DM Mono', monospace; font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.footer a { color: var(--teal); }
+
+/* ─── RESPONSIVE ─────────────────────────────────────────────── */
+@media (max-width: 800px) {
+  .header-nav { display: none; }
+}
+@media (max-width: 640px) {
+  .hero { padding: 48px 16px 40px; }
+  .hero-actions { flex-direction: column; }
+  .btn-primary, .btn-outline { text-align: center; }
+  .stats-strip, .skills-grid, .portfolio-section { padding: 0 16px; }
+  .piece { padding: 28px 16px 60px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ HEADER ═══════════════════════════════ -->
+<header class="header">
+  <div class="header-logo">Abel<span>.</span>TPM</div>
+  <nav class="header-nav" id="mainNav">
+    <button class="nav-pill active" onclick="showSection('home',this)">Overview</button>
+    <button class="nav-pill" onclick="showSection('sprint',this)">Sprint Framework</button>
+    <button class="nav-pill" onclick="showSection('charter',this)">Project Charter</button>
+    <button class="nav-pill" onclick="showSection('audit',this)">Agile Audit</button>
+    <button class="nav-pill" onclick="showSection('risk',this)">Risk Register</button>
+    <button class="nav-pill" onclick="showSection('ai',this)">AI PM Framework</button>
+  </nav>
+  <div class="header-right">
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+      <span class="toggle-knob"></span>
+      <span class="toggle-icon icon-sun">☀</span>
+      <span class="toggle-icon icon-moon">☽</span>
+    </button>
+    <a href="mailto:abelatilaw12@gmail.com" class="cta-btn">Hire Me</a>
+  </div>
+</header>
+
+<!-- ═══════════════════════ HOME ══════════════════════════════════ -->
+<section id="home" class="section active">
+
+  <div class="hero">
+    <div class="hero-badge">Available for Freelance Projects</div>
+    <h1 class="hero-title">
+      Technical Project Manager<br/>
+      <span class="accent">Fintech</span> &amp; <span class="amber">Enterprise IT</span>
+    </h1>
+    <p class="hero-subtitle">
+      Senior TPM with 4+ years delivering high-transaction fintech platforms, enterprise IT infrastructure,
+      and Agile transformation programs across East Africa. PMP Candidate. Oracle OCI Certified.
+      Built from Addis Ababa — available globally.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Addis Ababa, Ethiopia (UTC+3)
+      </div>
+      <div class="hero-meta-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+        EagleLion System Technology · Symbol Technologies
+      </div>
+      <div class="hero-meta-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.18 19.79 19.79 0 01.12 4.5 2 2 0 012.1 2.3h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.4a16 16 0 006.29 6.29l.46-.46a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 17.72v-.8z"/></svg>
+        abelatilaw12@gmail.com
+      </div>
+    </div>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="showSection('sprint', document.querySelectorAll('.nav-pill')[1])">View Portfolio</button>
+      <a href="mailto:abelatilaw12@gmail.com" class="btn-outline">Send Proposal</a>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-strip">
+    <div class="stat-card">
+      <div class="stat-value">95%</div>
+      <div class="stat-label">On-time delivery rate across 5+ enterprise projects</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">30%</div>
+      <div class="stat-label">Reduction in mobile wallet transaction latency at EagleLion</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">35%</div>
+      <div class="stat-label">Improved platform stability &amp; issue resolution time</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">20%</div>
+      <div class="stat-label">Increase in stakeholder satisfaction through enhanced reporting</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">4+</div>
+      <div class="stat-label">Years leading IT &amp; fintech delivery teams</div>
+    </div>
+  </div>
+
+  <!-- Skills -->
+  <div class="skills-grid">
+    <div class="skill-card" id="skillCard1">
+      <div class="skill-card-header">
+        <div class="skill-icon">⚡</div>
+        <div class="skill-card-title">Delivery &amp; Methodology</div>
+      </div>
+      <div class="skill-bars">
+        <div class="skill-bar-row">
+          <div class="skill-bar-label"><span>Agile / Scrum</span><span>97%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-w="97"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="skill-bar-label"><span>Waterfall / PMI</span><span>90%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-w="90"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="skill-bar-label"><span>Risk Management</span><span>92%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-w="92"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="skill-bar-label"><span>Sprint Planning</span><span>95%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-w="95"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="skill-card" id="skillCard2">
+      <div class="skill-card-header">
+        <div class="skill-icon">🛠</div>
+        <div class="skill-card-title">Tools &amp; Platforms</div>
+      </div>
+      <div class="skill-bars">
+        <div class="skill-bar-row">
+          <div class="skill-bar-label"><span>Jira</span><span>96%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill amber" data-w="96"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="skill-bar-label"><span>MS Project</span><span>92%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill amber" data-w="92"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="skill-bar-label"><span>Power BI / Tableau</span><span>85%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill amber" data-w="85"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="skill-bar-label"><span>Oracle OCI</span><span>80%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill amber" data-w="80"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="skill-card" id="skillCard3">
+      <div class="skill-card-header">
+        <div class="skill-icon">💡</div>
+        <div class="skill-card-title">Technical Domains</div>
+      </div>
+      <div class="skill-bars">
+        <div class="skill-bar-row">
+          <div class="skill-bar-label"><span>Fintech / Payment Systems</span><span>93%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill purple" data-w="93"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="skill-bar-label"><span>IT Infrastructure</span><span>88%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill purple" data-w="88"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="skill-bar-label"><span>API &amp; Integration PM</span><span>87%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill purple" data-w="87"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="skill-bar-label"><span>CI/CD &amp; DevOps PM</span><span>80%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill purple" data-w="80"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Certs -->
+  <div class="certs-section">
+    <div class="section-label">Certifications</div>
+    <div class="certs-grid">
+      <div class="cert-tag">Google PM Professional (PMP Candidate)</div>
+      <div class="cert-tag">Oracle OCI Foundations Associate</div>
+      <div class="cert-tag">Certified Product Owner (CSPO)</div>
+      <div class="cert-tag">CCNA — Cisco Network Associate</div>
+      <div class="cert-tag">NSE 1–3 Network Security Associate</div>
+      <div class="cert-tag">AI Fundamentals</div>
+      <div class="cert-tag">Dell Technologies Sales Credentials</div>
+      <div class="cert-tag">BSc Computer Engineering — BiT</div>
+    </div>
+  </div>
+
+  <!-- Portfolio Preview -->
+  <div class="portfolio-section">
+    <div class="section-label" style="margin-bottom:20px;">Portfolio Pieces</div>
+    <div class="portfolio-grid">
+      <div class="portfolio-card" onclick="showSection('sprint', document.querySelectorAll('.nav-pill')[1])">
+        <div class="card-thumb"></div>
+        <div class="card-body">
+          <div class="card-tag">Agile Delivery</div>
+          <div class="card-title">Fintech Sprint Velocity Framework</div>
+          <div class="card-desc">8-sprint optimization program that boosted velocity by 40% for a mobile wallet platform — modeled on EagleLion delivery patterns.</div>
+          <div class="card-metrics">
+            <div class="card-metric"><strong>+40%</strong> velocity</div>
+            <div class="card-metric amber"><strong>30%</strong> latency cut</div>
+            <div class="card-metric"><strong>8</strong> sprints</div>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-card" onclick="showSection('charter', document.querySelectorAll('.nav-pill')[2])">
+        <div class="card-thumb amber"></div>
+        <div class="card-body">
+          <div class="card-tag">Project Documentation</div>
+          <div class="card-title">Enterprise IT Infrastructure Charter</div>
+          <div class="card-desc">Full project charter for a multi-site IT infrastructure rollout — scope, budget, stakeholders, risk register, and governance framework.</div>
+          <div class="card-metrics">
+            <div class="card-metric"><strong>$2.4M</strong> budget</div>
+            <div class="card-metric amber"><strong>14</strong> stakeholders</div>
+            <div class="card-metric"><strong>95%</strong> on-time</div>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-card" onclick="showSection('audit', document.querySelectorAll('.nav-pill')[3])">
+        <div class="card-thumb green"></div>
+        <div class="card-body">
+          <div class="card-tag">Process Audit</div>
+          <div class="card-title">Agile Maturity Diagnostic Report</div>
+          <div class="card-desc">Structured audit of Agile ceremonies, backlog health, and team velocity — with a scored maturity model and prioritized improvement roadmap.</div>
+          <div class="card-metrics">
+            <div class="card-metric"><strong>5</strong> dimensions</div>
+            <div class="card-metric amber"><strong>23</strong> findings</div>
+            <div class="card-metric"><strong>3.4/5</strong> maturity</div>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-card" onclick="showSection('risk', document.querySelectorAll('.nav-pill')[4])">
+        <div class="card-thumb" style="background:linear-gradient(90deg,var(--amber),var(--red))"></div>
+        <div class="card-body">
+          <div class="card-tag">Risk Management</div>
+          <div class="card-title">Fintech Payment Gateway Risk Register</div>
+          <div class="card-desc">Full risk register for a payment gateway integration — regulatory compliance, API reliability, security exposure, and mitigation roadmap.</div>
+          <div class="card-metrics">
+            <div class="card-metric"><strong>18</strong> risks logged</div>
+            <div class="card-metric amber"><strong>3</strong> critical</div>
+            <div class="card-metric"><strong>15%</strong> delay reduction</div>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-card" onclick="showSection('ai', document.querySelectorAll('.nav-pill')[5])">
+        <div class="card-thumb" style="background:linear-gradient(90deg,var(--purple),var(--teal))"></div>
+        <div class="card-body">
+          <div class="card-tag">AI Integration</div>
+          <div class="card-title">AI-Augmented PM Framework</div>
+          <div class="card-desc">A practical framework for integrating AI tools into TPM workflows — from backlog grooming and standup analysis to risk forecasting and reporting automation.</div>
+          <div class="card-metrics">
+            <div class="card-metric"><strong>6</strong> AI use cases</div>
+            <div class="card-metric amber"><strong>40%</strong> admin saved</div>
+            <div class="card-metric"><strong>2026</strong> ready</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    Built by Abel Atilaw · <a href="mailto:abelatilaw12@gmail.com">abelatilaw12@gmail.com</a> ·
+    <a href="https://linkedin.com/in/abel-atilaw-022b3835a" target="_blank">LinkedIn</a> ·
+    <a href="https://github.com/aabelatilaw" target="_blank">GitHub</a>
+  </footer>
+</section>
+
+<!-- ═══════════════ PIECE 1: SPRINT FRAMEWORK ═══════════════════ -->
+<section id="sprint" class="section">
+<div class="piece">
+  <button class="piece-back" onclick="showSection('home', document.querySelectorAll('.nav-pill')[0])">← Back to Overview</button>
+  <div class="piece-eyebrow">Portfolio — 01 / 05</div>
+  <h1 class="piece-title">Fintech Sprint Velocity<br/>Optimization Framework</h1>
+  <p class="piece-subtitle">
+    An 8-sprint Agile delivery program designed for a high-transaction mobile wallet platform,
+    mirroring the methodology used at EagleLion System Technology to cut transaction latency by 30%
+    and improve release stability by 35%.
+  </p>
+  <div class="piece-divider"></div>
+
+  <!-- Context -->
+  <div class="grid-2">
+    <div class="info-card">
+      <div class="info-card-label">Client Context</div>
+      <div class="info-card-value">
+        East African fintech startup processing 50K+ daily transactions. Engineering team of 12 (BE, FE, QA, DevOps).
+        Previous sprints averaging 42 SP with 60% completion rate. Stakeholder pressure to accelerate payment gateway rollout.
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Engagement Scope</div>
+      <div class="info-card-value">
+        Full Sprint lifecycle management · Backlog grooming facilitation · Velocity analytics dashboard
+        · CI/CD pipeline coordination · Third-party bank integration PM · Regulatory compliance tracking
+      </div>
+    </div>
+  </div>
+
+  <!-- Sprint Snapshot -->
+  <h3 class="section-heading">Sprint Configuration</h3>
+  <div class="mono-block">
+    <span class="c"># Sprint Framework — Mobile Wallet Optimization</span><br/>
+    <span class="k">cadence:</span>        <span class="v">2-week sprints</span><br/>
+    <span class="k">team_size:</span>       <span class="v">12 engineers (BE×4, FE×3, QA×3, DevOps×2)</span><br/>
+    <span class="k">baseline_velocity:</span><span class="v">42 SP/sprint</span><br/>
+    <span class="k">target_velocity:</span>  <span class="v">70 SP/sprint (by sprint 8)</span><br/>
+    <span class="k">tools:</span>           <span class="v">Jira, Confluence, GitHub Actions, PagerDuty</span><br/>
+    <span class="k">ceremonies:</span>      <span class="v">Planning · Daily Standup · Review · Retro · Backlog Refinement</span><br/>
+    <span class="k">DoD_gates:</span>       <span class="am">Code review ✓ · QA sign-off ✓ · Security scan ✓ · Perf baseline ✓</span>
+  </div>
+
+  <!-- Velocity chart -->
+  <div class="chart-box">
+    <div class="chart-title">// sprint velocity progression — story points completed</div>
+    <canvas id="velocityChart" aria-label="Sprint velocity chart"></canvas>
+  </div>
+
+  <!-- Sprint Breakdown Table -->
+  <h3 class="section-heading">Sprint Delivery Breakdown</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Sprint</th><th>Focus</th><th>SP Planned</th><th>SP Done</th><th>Key Win</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>S1</td><td>Diagnosis &amp; baseline</td><td>42</td><td>38</td><td>Velocity baseline established</td><td><span class="badge badge-amber">Setup</span></td></tr>
+        <tr><td>S2</td><td>Backlog restructure</td><td>48</td><td>45</td><td>Epic decomposition completed</td><td><span class="badge badge-teal">Active</span></td></tr>
+        <tr><td>S3</td><td>CI/CD integration</td><td>52</td><td>51</td><td>Automated deploy pipeline live</td><td><span class="badge badge-green">Done</span></td></tr>
+        <tr><td>S4</td><td>Payment API MVP</td><td>55</td><td>54</td><td>Commercial Bank A integration</td><td><span class="badge badge-green">Done</span></td></tr>
+        <tr><td>S5</td><td>QA automation</td><td>58</td><td>57</td><td>Regression suite coverage 82%</td><td><span class="badge badge-green">Done</span></td></tr>
+        <tr><td>S6</td><td>Performance tuning</td><td>62</td><td>60</td><td>Latency reduced 30%</td><td><span class="badge badge-green">Done</span></td></tr>
+        <tr><td>S7</td><td>Compliance hardening</td><td>65</td><td>63</td><td>Regulatory audit passed</td><td><span class="badge badge-green">Done</span></td></tr>
+        <tr><td>S8</td><td>Full feature launch</td><td>70</td><td>69</td><td>Platform stable — 35% fewer incidents</td><td><span class="badge badge-green">Done</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Blockers -->
+  <h3 class="section-heading">Blockers Resolved</h3>
+  <ul class="checklist">
+    <li>Ambiguous acceptance criteria causing QA rework — introduced a structured user story template with explicit AC fields</li>
+    <li>DevOps bottleneck at merge gates — negotiated dedicated 4-hour DevOps window per sprint, reducing merge conflicts by 60%</li>
+    <li>Bank API documentation gaps causing integration delays — escalated to partnership lead, obtained sandbox access in 48 hours</li>
+    <li>Scope creep in Sprint 4 — implemented a change request log with cost/effort scoring; rejected 3 out-of-scope requests</li>
+    <li class="warn">Sprint 1 velocity below baseline — root cause: unclear sprint goal. Introduced one-sentence sprint goal ritual from Sprint 2 onward</li>
+  </ul>
+
+  <!-- Outcome -->
+  <div class="insight-box">
+    <p><strong>Outcome:</strong> By Sprint 8, team velocity reached 69 SP — a 64% improvement from the 42 SP baseline.
+    Transaction processing latency dropped 30%. Platform incident rate dropped 35%. The CI/CD pipeline reduced
+    deployment time from 4 hours to 45 minutes, enabling weekly releases instead of monthly.</p>
+  </div>
+
+  <div class="grid-3">
+    <div class="velocity-card"><div class="velocity-num">64%</div><div class="velocity-label">Velocity increase over 8 sprints</div></div>
+    <div class="velocity-card"><div class="velocity-num">30%</div><div class="velocity-label">Transaction latency reduction</div></div>
+    <div class="velocity-card"><div class="velocity-num">45min</div><div class="velocity-label">Deployment time (from 4 hours)</div></div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════ PIECE 2: PROJECT CHARTER ════════════════════ -->
+<section id="charter" class="section">
+<div class="piece">
+  <button class="piece-back" onclick="showSection('home', document.querySelectorAll('.nav-pill')[0])">← Back to Overview</button>
+  <div class="piece-eyebrow">Portfolio — 02 / 05</div>
+  <h1 class="piece-title">Enterprise IT Infrastructure<br/>Project Charter</h1>
+  <p class="piece-subtitle">
+    Full project charter for a multi-site IT infrastructure modernization program — mirroring the
+    governance approach used at Symbol Technologies Plc to achieve a 95% on-time delivery rate
+    and 20% stakeholder satisfaction improvement.
+  </p>
+  <div class="piece-divider"></div>
+
+  <!-- Project Brief -->
+  <h3 class="section-heading">Project Brief</h3>
+  <div class="mono-block">
+    <span class="k">project_name:</span>   <span class="v">"Enterprise Network &amp; Systems Modernization"</span><br/>
+    <span class="k">sponsor:</span>         <span class="v">CTO / IT Solution Directorate</span><br/>
+    <span class="k">pm:</span>              <span class="v">Abel Atilaw (Technical Project Manager)</span><br/>
+    <span class="k">start_date:</span>      <span class="v">2024-Q1</span><br/>
+    <span class="k">end_date:</span>        <span class="v">2024-Q4</span><br/>
+    <span class="k">budget:</span>          <span class="am">$2,400,000 USD</span><br/>
+    <span class="k">methodology:</span>     <span class="v">Waterfall with Agile delivery phases</span><br/>
+    <span class="k">priority:</span>        <span class="am">CRITICAL — organizational strategy alignment</span>
+  </div>
+
+  <!-- Objectives -->
+  <h3 class="section-heading">Business Objectives &amp; Success Criteria</h3>
+  <ul class="checklist">
+    <li>Upgrade server infrastructure across 4 regional offices to reduce mean system downtime by 30%</li>
+    <li>Deploy enterprise-wide ERP integration (SAP ecosystem) covering Finance, HR, and Procurement modules</li>
+    <li>Implement centralized cybersecurity monitoring platform meeting ISO 27001 baseline controls</li>
+    <li>Migrate 80% of on-premise workloads to hybrid cloud (Oracle OCI) by project close</li>
+    <li>Deliver full technical documentation and knowledge transfer to internal IT team</li>
+  </ul>
+
+  <!-- Scope -->
+  <div class="grid-2">
+    <div class="info-card">
+      <div class="info-card-label">In Scope</div>
+      <div class="info-card-value">
+        Network infrastructure upgrade · Server consolidation · ERP module deployment ·
+        Cloud migration (OCI) · Cybersecurity hardening · Staff training · IT governance framework ·
+        24/7 monitoring setup
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Out of Scope</div>
+      <div class="info-card-value">
+        End-user device procurement · Legacy application re-development ·
+        Third-party vendor contract negotiation · Business process redesign ·
+        Post-go-live SLA support (handed to ops team)
+      </div>
+    </div>
+  </div>
+
+  <!-- Stakeholders -->
+  <h3 class="section-heading">Stakeholder Map</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Stakeholder</th><th>Role</th><th>Influence</th><th>Engagement Level</th><th>Communication</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>CTO</td><td>Executive Sponsor</td><td><span class="badge badge-red">High</span></td><td>Approve &amp; Govern</td><td>Bi-weekly steering</td></tr>
+        <tr><td>IT Director</td><td>Project Owner</td><td><span class="badge badge-red">High</span></td><td>Active Lead</td><td>Weekly sync</td></tr>
+        <tr><td>Finance Director</td><td>Budget Authority</td><td><span class="badge badge-red">High</span></td><td>Review &amp; Approve</td><td>Monthly budget report</td></tr>
+        <tr><td>Engineering Leads (×4)</td><td>Delivery Owners</td><td><span class="badge badge-amber">Med</span></td><td>Implement</td><td>Daily standups</td></tr>
+        <tr><td>HR &amp; Procurement</td><td>ERP Module Owners</td><td><span class="badge badge-amber">Med</span></td><td>Inform &amp; Validate</td><td>Phase gate reviews</td></tr>
+        <tr><td>Compliance Officer</td><td>Regulatory Lead</td><td><span class="badge badge-amber">Med</span></td><td>Audit &amp; Sign-off</td><td>As-needed</td></tr>
+        <tr><td>End Users (staff)</td><td>Change Recipients</td><td><span class="badge badge-teal">Low</span></td><td>Adopt</td><td>Training sessions</td></tr>
+        <tr><td>Oracle OCI Partner</td><td>Cloud Vendor</td><td><span class="badge badge-amber">Med</span></td><td>Deliver &amp; Support</td><td>SLA reviews</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Budget Breakdown -->
+  <h3 class="section-heading">Budget Breakdown</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Category</th><th>Allocated ($)</th><th>% of Total</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Hardware &amp; Infrastructure</td><td>$820,000</td><td>34%</td><td>Servers, networking, UPS systems</td></tr>
+        <tr><td>Software Licenses</td><td>$480,000</td><td>20%</td><td>SAP ERP, security tools, monitoring stack</td></tr>
+        <tr><td>Cloud Migration (OCI)</td><td>$360,000</td><td>15%</td><td>Migration services + 12-month OCI commitment</td></tr>
+        <tr><td>Implementation Services</td><td>$380,000</td><td>16%</td><td>System integrators + configuration</td></tr>
+        <tr><td>Training &amp; Change Mgmt</td><td>$120,000</td><td>5%</td><td>14 departments, 200+ staff</td></tr>
+        <tr><td>Contingency Reserve</td><td>$240,000</td><td>10%</td><td>Risk-adjusted buffer (approved by CFO)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Timeline -->
+  <h3 class="section-heading">Delivery Timeline</h3>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-content">
+        <div class="tl-label">Q1 — Weeks 1–6</div>
+        <div class="tl-title">Discovery &amp; Design</div>
+        <div class="tl-desc">Infrastructure audit · Architecture design · Vendor selection · Stakeholder sign-off on scope</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-content">
+        <div class="tl-label">Q1–Q2 — Weeks 7–18</div>
+        <div class="tl-title">Infrastructure Build-Out</div>
+        <div class="tl-desc">Server procurement &amp; rack installation · Network upgrade across 4 sites · Cybersecurity platform deployment</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-content">
+        <div class="tl-label">Q2–Q3 — Weeks 19–30</div>
+        <div class="tl-title">ERP &amp; Cloud Migration</div>
+        <div class="tl-desc">SAP module deployment · OCI migration in 3 waves (test → staging → prod) · Integration testing</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-spine"><div class="tl-dot amber"></div><div class="tl-line"></div></div>
+      <div class="tl-content">
+        <div class="tl-label">Q3 — Weeks 31–36</div>
+        <div class="tl-title">UAT &amp; Change Management</div>
+        <div class="tl-desc">User acceptance testing · Staff training program · Documentation handover</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-spine"><div class="tl-dot"></div></div>
+      <div class="tl-content">
+        <div class="tl-label">Q4 — Weeks 37–40</div>
+        <div class="tl-title">Go-Live &amp; Handover</div>
+        <div class="tl-desc">Production cutover · Hypercare period · Project close report · Lessons learned workshop</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight-box">
+    <p><strong>Governance Note:</strong> This charter follows the PMI PMBOK governance framework with monthly steering committee reviews,
+    weekly status reports to the IT Director, and a formal change control board for any scope modifications exceeding $20K or 3 days of schedule impact.</p>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════ PIECE 3: AGILE AUDIT ═══════════════════════ -->
+<section id="audit" class="section">
+<div class="piece">
+  <button class="piece-back" onclick="showSection('home', document.querySelectorAll('.nav-pill')[0])">← Back to Overview</button>
+  <div class="piece-eyebrow">Portfolio — 03 / 05</div>
+  <h1 class="piece-title">Agile Maturity<br/>Diagnostic Report</h1>
+  <p class="piece-subtitle">
+    A structured 5-dimension Agile audit framework for software teams transitioning from ad-hoc delivery
+    to enterprise-grade Scrum — with a scored maturity model and a prioritized 90-day improvement roadmap.
+  </p>
+  <div class="piece-divider"></div>
+
+  <!-- Radar -->
+  <div class="chart-box radar-wrap">
+    <div class="chart-title">// agile maturity — radar assessment</div>
+    <canvas id="radarChart" aria-label="Agile maturity radar chart"></canvas>
+  </div>
+
+  <!-- Audit Nav -->
+  <div class="audit-nav">
+    <button class="audit-nav-item active" onclick="showAuditArea(event,'ceremonies')">Ceremonies</button>
+    <button class="audit-nav-item" onclick="showAuditArea(event,'backlog')">Backlog Health</button>
+    <button class="audit-nav-item" onclick="showAuditArea(event,'velocity')">Velocity</button>
+    <button class="audit-nav-item" onclick="showAuditArea(event,'team')">Team Dynamics</button>
+    <button class="audit-nav-item" onclick="showAuditArea(event,'tooling')">Tooling</button>
+  </div>
+
+  <!-- Ceremonies -->
+  <div class="audit-area active" id="area-ceremonies">
+    <h3 class="section-heading">Ceremonies Audit — Score: 3.2 / 5.0</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Ceremony</th><th>Frequency</th><th>Avg Duration</th><th>Finding</th><th>Score</th></tr></thead>
+        <tbody>
+          <tr><td>Sprint Planning</td><td>Every sprint</td><td>3.5 hrs</td><td>Goal clarity weak; stories accepted without DoR check</td><td><span class="badge badge-amber">3.0</span></td></tr>
+          <tr><td>Daily Standup</td><td>Daily</td><td>22 min</td><td>Exceeds 15-min target; status updates, not impediments</td><td><span class="badge badge-amber">2.5</span></td></tr>
+          <tr><td>Sprint Review</td><td>Every sprint</td><td>60 min</td><td>Limited stakeholder attendance; no demo environment</td><td><span class="badge badge-amber">3.0</span></td></tr>
+          <tr><td>Retrospective</td><td>Every sprint</td><td>45 min</td><td>Action items not tracked to completion; repeat issues</td><td><span class="badge badge-amber">2.8</span></td></tr>
+          <tr><td>Backlog Refinement</td><td>Bi-weekly</td><td>90 min</td><td>Good coverage; estimates inconsistent across team</td><td><span class="badge badge-green">4.0</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="checklist">
+      <li>Introduce a one-sentence sprint goal, agreed in planning and visible on the Jira board header</li>
+      <li>Enforce 15-minute standup timebox — use a parking lot for discussions &gt;2 min</li>
+      <li class="warn">Retro action items are not tracked: assign each item an owner + due date in the next sprint backlog</li>
+    </ul>
+  </div>
+
+  <!-- Backlog -->
+  <div class="audit-area" id="area-backlog">
+    <h3 class="section-heading">Backlog Health — Score: 3.6 / 5.0</h3>
+    <div class="progress-row"><div class="progress-label">Story completeness (AC)</div><div class="progress-track"><div class="progress-fill" style="background:var(--teal);width:0" data-w="72"></div></div><div class="progress-pct">72%</div></div>
+    <div class="progress-row"><div class="progress-label">Estimation coverage</div><div class="progress-track"><div class="progress-fill" style="background:var(--teal);width:0" data-w="85"></div></div><div class="progress-pct">85%</div></div>
+    <div class="progress-row"><div class="progress-label">Epic decomposition</div><div class="progress-track"><div class="progress-fill" style="background:var(--amber);width:0" data-w="58"></div></div><div class="progress-pct">58%</div></div>
+    <div class="progress-row"><div class="progress-label">Ready for sprint (DoR)</div><div class="progress-track"><div class="progress-fill" style="background:var(--amber);width:0" data-w="61"></div></div><div class="progress-pct">61%</div></div>
+    <div class="progress-row"><div class="progress-label">Definition of Done coverage</div><div class="progress-track"><div class="progress-fill" style="background:var(--green);width:0" data-w="90"></div></div><div class="progress-pct">90%</div></div>
+    <div class="warning-box" style="margin-top:20px">
+      <p><strong>Key Finding:</strong> 28% of stories lack clear acceptance criteria, causing rework in QA.
+      Recommend weekly "story clinic" sessions where BA and QA co-author AC before refinement.</p>
+    </div>
+  </div>
+
+  <!-- Velocity -->
+  <div class="audit-area" id="area-velocity">
+    <h3 class="section-heading">Velocity Analysis — Score: 3.8 / 5.0</h3>
+    <div class="mono-block">
+      <span class="k">avg_velocity:</span>   <span class="v">54 SP/sprint</span><br/>
+      <span class="k">variance:</span>        <span class="am">±18 SP (high — team reliability at 68%)</span><br/>
+      <span class="k">predictability:</span>  <span class="v">6 of last 10 sprints within ±10% of forecast</span><br/>
+      <span class="k">capacity_util:</span>   <span class="v">82% (target: 80–85% — healthy)</span><br/>
+      <span class="k">spillover_rate:</span>  <span class="am">22% of stories spill per sprint (target: &lt;10%)</span>
+    </div>
+    <ul class="checklist">
+      <li>High velocity variance is driven by unplanned work and late scope additions — enforce sprint freeze 24 hours after planning</li>
+      <li>Spillover rate of 22% indicates over-commitment — use rolling 3-sprint average to set capacity ceiling</li>
+      <li>Team reliability will improve once DoR compliance reaches 80%+</li>
+    </ul>
+  </div>
+
+  <!-- Team -->
+  <div class="audit-area" id="area-team">
+    <h3 class="section-heading">Team Dynamics — Score: 4.1 / 5.0</h3>
+    <div class="grid-2">
+      <div class="info-card">
+        <div class="info-card-label">Strengths</div>
+        <div class="info-card-value">
+          High psychological safety — team raises blockers early.<br/>
+          Strong cross-functional collaboration between BE and DevOps.<br/>
+          Consistent retrospective participation (90%+ attendance).<br/>
+          Clear escalation path to the PM.
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Improvement Areas</div>
+        <div class="info-card-value">
+          QA team brought in too late — integrate QA from story creation.<br/>
+          Knowledge silos in payment integration (2 BE engineers own all expertise).<br/>
+          Stakeholder feedback loop delayed by 1 sprint — need earlier demos.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tooling -->
+  <div class="audit-area" id="area-tooling">
+    <h3 class="section-heading">Tooling &amp; Process — Score: 3.4 / 5.0</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tool</th><th>Usage</th><th>Coverage</th><th>Recommendation</th></tr></thead>
+        <tbody>
+          <tr><td>Jira</td><td>Sprint tracking</td><td><span class="badge badge-green">High</span></td><td>Add velocity dashboard; enforce workflow transitions</td></tr>
+          <tr><td>Confluence</td><td>Documentation</td><td><span class="badge badge-amber">Medium</span></td><td>Mandate sprint retrospective pages + ADR log</td></tr>
+          <tr><td>GitHub Actions</td><td>CI/CD</td><td><span class="badge badge-amber">Medium</span></td><td>Expand to include automated performance tests</td></tr>
+          <tr><td>Slack</td><td>Team comms</td><td><span class="badge badge-green">High</span></td><td>Create #incident-alerts and #deploy-notifications channels</td></tr>
+          <tr><td>Power BI</td><td>Reporting</td><td><span class="badge badge-red">Low</span></td><td>Build live sprint health dashboard for stakeholders</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="insight-box" style="margin-top:24px">
+    <p><strong>Overall Maturity: 3.4 / 5.0 — "Developing"</strong> — The team has solid Agile foundations but inconsistent
+    practice. Focused improvements in backlog hygiene, standup discipline, and retro accountability will push maturity
+    to 4.0+ within 2 quarters. Priority actions: sprint goal ritual, DoR enforcement, and a Power BI velocity dashboard.</p>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════ PIECE 4: RISK REGISTER ══════════════════════ -->
+<section id="risk" class="section">
+<div class="piece">
+  <button class="piece-back" onclick="showSection('home', document.querySelectorAll('.nav-pill')[0])">← Back to Overview</button>
+  <div class="piece-eyebrow">Portfolio — 04 / 05</div>
+  <h1 class="piece-title">Fintech Payment Gateway<br/>Risk Register</h1>
+  <p class="piece-subtitle">
+    A comprehensive risk register for a payment gateway integration project — regulatory compliance,
+    API reliability, cybersecurity exposure, and third-party dependency risks — with probability-impact scoring
+    and a full mitigation roadmap.
+  </p>
+  <div class="piece-divider"></div>
+
+  <!-- Risk Matrix Visual -->
+  <h3 class="section-heading">Risk Heat Map (Probability × Impact)</h3>
+  <div style="margin-bottom:28px">
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+      <span class="badge badge-red">Critical</span>
+      <span class="badge badge-amber">High</span>
+      <span class="badge badge-purple">Medium</span>
+      <span class="badge badge-green">Low</span>
+    </div>
+    <div class="risk-matrix">
+      <!-- Row 5 (Very Likely) -->
+      <div class="rm-cell rm-high" title="R4">R4</div>
+      <div class="rm-cell rm-critical" title="R1">R1</div>
+      <div class="rm-cell rm-critical" title="R2">R2</div>
+      <div class="rm-cell rm-critical"></div>
+      <div class="rm-cell rm-critical"></div>
+      <!-- Row 4 -->
+      <div class="rm-cell rm-medium"></div>
+      <div class="rm-cell rm-high" title="R6">R6</div>
+      <div class="rm-cell rm-critical" title="R3">R3</div>
+      <div class="rm-cell rm-critical"></div>
+      <div class="rm-cell rm-critical"></div>
+      <!-- Row 3 -->
+      <div class="rm-cell rm-low"></div>
+      <div class="rm-cell rm-medium" title="R8">R8</div>
+      <div class="rm-cell rm-high" title="R5">R5</div>
+      <div class="rm-cell rm-high" title="R7">R7</div>
+      <div class="rm-cell rm-critical"></div>
+      <!-- Row 2 -->
+      <div class="rm-cell rm-low"></div>
+      <div class="rm-cell rm-low"></div>
+      <div class="rm-cell rm-medium"></div>
+      <div class="rm-cell rm-high" title="R9">R9</div>
+      <div class="rm-cell rm-high"></div>
+      <!-- Row 1 (Unlikely) -->
+      <div class="rm-cell rm-low"></div>
+      <div class="rm-cell rm-low"></div>
+      <div class="rm-cell rm-low"></div>
+      <div class="rm-cell rm-medium"></div>
+      <div class="rm-cell rm-medium"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--text-muted);margin-top:6px">
+      <span>← Impact: Low to High →</span>
+      <span>↕ Probability: Low to High</span>
+    </div>
+  </div>
+
+  <!-- Risk Charts -->
+  <div class="grid-2" style="margin-bottom:28px">
+    <div class="chart-box" style="margin-bottom:0">
+      <div class="chart-title">// risk distribution by category</div>
+      <canvas id="riskChart" aria-label="Risk distribution chart"></canvas>
+    </div>
+    <div class="chart-box" style="margin-bottom:0">
+      <div class="chart-title">// residual risk trend over mitigation timeline</div>
+      <canvas id="riskTimeChart" aria-label="Risk trend chart"></canvas>
+    </div>
+  </div>
+
+  <!-- Risk Register Table -->
+  <h3 class="section-heading">Full Risk Register (Top 9 Risks)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>ID</th><th>Risk</th><th>Category</th><th>Prob</th><th>Impact</th><th>Score</th><th>Owner</th><th>Mitigation</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>R1</td>
+          <td>Regulatory non-compliance with NBE digital payment directives</td>
+          <td>Compliance</td>
+          <td>High</td><td>Critical</td>
+          <td><span class="badge badge-red">20</span></td>
+          <td>PM + Legal</td>
+          <td>Engage compliance consultant; pre-submit to NBE; build compliance checklist into DoD</td>
+          <td><span class="badge badge-teal">Active</span></td>
+        </tr>
+        <tr>
+          <td>R2</td>
+          <td>Commercial bank API downtime blocking transaction processing</td>
+          <td>Technical</td>
+          <td>High</td><td>Critical</td>
+          <td><span class="badge badge-red">18</span></td>
+          <td>DevOps Lead</td>
+          <td>Implement circuit breaker pattern; add secondary bank fallback; 99.9% SLA clause in contract</td>
+          <td><span class="badge badge-amber">Mitigating</span></td>
+        </tr>
+        <tr>
+          <td>R3</td>
+          <td>Security breach during payment data migration</td>
+          <td>Security</td>
+          <td>Medium</td><td>Critical</td>
+          <td><span class="badge badge-red">16</span></td>
+          <td>Security Eng</td>
+          <td>End-to-end encryption; penetration test pre-launch; access control audit; bug bounty program</td>
+          <td><span class="badge badge-teal">Active</span></td>
+        </tr>
+        <tr>
+          <td>R4</td>
+          <td>Third-party payment processor delays in sandbox access</td>
+          <td>Vendor</td>
+          <td>High</td><td>Med</td>
+          <td><span class="badge badge-amber">12</span></td>
+          <td>PM</td>
+          <td>Escalate to partnership manager; mock API layer in development; 48-hr escalation SLA</td>
+          <td><span class="badge badge-green">Resolved</span></td>
+        </tr>
+        <tr>
+          <td>R5</td>
+          <td>Scope creep from new feature requests mid-sprint</td>
+          <td>Scope</td>
+          <td>Medium</td><td>High</td>
+          <td><span class="badge badge-amber">12</span></td>
+          <td>PM</td>
+          <td>Sprint freeze policy; change request board with ROI scoring; product owner authority matrix</td>
+          <td><span class="badge badge-green">Controlled</span></td>
+        </tr>
+        <tr>
+          <td>R6</td>
+          <td>Key engineer departure during critical integration phase</td>
+          <td>Resource</td>
+          <td>Medium</td><td>High</td>
+          <td><span class="badge badge-amber">10</span></td>
+          <td>Eng Manager</td>
+          <td>Knowledge transfer sessions; pair programming; document all integration specs in Confluence</td>
+          <td><span class="badge badge-teal">Active</span></td>
+        </tr>
+        <tr>
+          <td>R7</td>
+          <td>Cloud infrastructure cost overrun (OCI compute scaling)</td>
+          <td>Budget</td>
+          <td>Low</td><td>High</td>
+          <td><span class="badge badge-purple">8</span></td>
+          <td>PM + Finance</td>
+          <td>Cloud cost alerts at 75%/90% thresholds; reserved instance optimization; monthly FinOps review</td>
+          <td><span class="badge badge-teal">Monitoring</span></td>
+        </tr>
+        <tr>
+          <td>R8</td>
+          <td>Stakeholder misalignment on MVP feature scope</td>
+          <td>Governance</td>
+          <td>Medium</td><td>Med</td>
+          <td><span class="badge badge-purple">6</span></td>
+          <td>PM</td>
+          <td>Signed scope baseline document; monthly stakeholder review with scope change log</td>
+          <td><span class="badge badge-green">Controlled</span></td>
+        </tr>
+        <tr>
+          <td>R9</td>
+          <td>QA environment parity issues causing late-stage defects</td>
+          <td>Quality</td>
+          <td>Low</td><td>High</td>
+          <td><span class="badge badge-purple">6</span></td>
+          <td>QA Lead</td>
+          <td>Infrastructure-as-code for env parity; automated smoke tests on each environment promotion</td>
+          <td><span class="badge badge-teal">Active</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="insight-box">
+    <p><strong>Risk Summary:</strong> 3 critical risks (R1–R3) require executive attention and are tracked in the steering committee.
+    Proactive risk management on this engagement reduced project delays by <strong>15%</strong> — consistent with Symbol Technologies
+    delivery performance. All critical risks have mitigation owners and escalation triggers defined.</p>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════ PIECE 5: AI PM FRAMEWORK ════════════════════ -->
+<section id="ai" class="section">
+<div class="piece">
+  <button class="piece-back" onclick="showSection('home', document.querySelectorAll('.nav-pill')[0])">← Back to Overview</button>
+  <div class="piece-eyebrow">Portfolio — 05 / 05</div>
+  <h1 class="piece-title">AI-Augmented<br/>Technical PM Framework</h1>
+  <p class="piece-subtitle">
+    A practical framework for integrating AI tools into TPM workflows — combining my computer engineering background,
+    Oracle OCI expertise, and hands-on AI Fundamentals certification to deliver faster, smarter project delivery in 2026.
+  </p>
+  <div class="piece-divider"></div>
+
+  <!-- Pillars -->
+  <h3 class="section-heading">6 AI Integration Pillars</h3>
+  <div class="ai-pillars">
+    <div class="ai-pillar">
+      <div class="ai-pillar-num">01</div>
+      <div class="ai-pillar-title">Backlog Intelligence</div>
+      <div class="ai-pillar-desc">AI-assisted user story generation and AC drafting from requirements docs. Reduces story-writing time by 60%. Tools: ChatGPT, Linear AI, Jira Atlassian Intelligence.</div>
+    </div>
+    <div class="ai-pillar">
+      <div class="ai-pillar-num">02</div>
+      <div class="ai-pillar-title">Standup Summarization</div>
+      <div class="ai-pillar-desc">Auto-transcribe and summarize daily standups into structured blocker/progress/next-step reports. Saves 30 min/day for distributed teams. Tools: Otter.ai, Fireflies.</div>
+    </div>
+    <div class="ai-pillar">
+      <div class="ai-pillar-num">03</div>
+      <div class="ai-pillar-title">Risk Forecasting</div>
+      <div class="ai-pillar-desc">Pattern-match historical sprint data against current velocity signals to flag at-risk sprints 2 weeks ahead. Reduces surprises. Tools: Power BI AI visuals, custom GPT prompts.</div>
+    </div>
+    <div class="ai-pillar">
+      <div class="ai-pillar-num">04</div>
+      <div class="ai-pillar-title">Reporting Automation</div>
+      <div class="ai-pillar-desc">Auto-generate weekly stakeholder reports from Jira data using AI narrative layer. Zero manual copy-paste. Tools: Notion AI, Power BI + GPT integration, Zapier workflows.</div>
+    </div>
+    <div class="ai-pillar">
+      <div class="ai-pillar-num">05</div>
+      <div class="ai-pillar-title">Documentation Acceleration</div>
+      <div class="ai-pillar-desc">AI-drafted project charters, RCA reports, and retrospective summaries from meeting notes. Cuts documentation time by 70%. Tools: Claude, Notion AI, Confluence AI.</div>
+    </div>
+    <div class="ai-pillar">
+      <div class="ai-pillar-num">06</div>
+      <div class="ai-pillar-title">OCI + AI Infra PM</div>
+      <div class="ai-pillar-desc">PM expertise in AI/ML workload deployment on Oracle OCI — managing GPU compute provisioning, model serving pipelines, and cost governance for AI-native products.</div>
+    </div>
+  </div>
+
+  <!-- Impact -->
+  <h3 class="section-heading">Measured Impact — AI Integration Pilots</h3>
+  <div class="grid-2" style="margin-bottom:28px">
+    <div class="info-card">
+      <div class="info-card-label">Before AI Integration</div>
+      <div class="info-card-value">
+        Weekly status report: 3–4 hours manual compilation<br/>
+        Sprint planning: 4-hour session with low story readiness<br/>
+        Risk review: spreadsheet updated monthly<br/>
+        Retro summaries: written manually, filed inconsistently<br/>
+        Stakeholder update: delayed by 1–2 days after sprint close
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">After AI Integration</div>
+      <div class="info-card-value">
+        Weekly status report: 20 minutes (AI draft + PM review)<br/>
+        Sprint planning: 2-hour session with AI-prepped backlog<br/>
+        Risk review: live dashboard with weekly AI signal scan<br/>
+        Retro summaries: auto-generated in Confluence within 1 hour<br/>
+        Stakeholder update: same-day automated report sent via Slack
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin savings -->
+  <h3 class="section-heading">Administrative Time Reduction</h3>
+  <div class="progress-row"><div class="progress-label">Reporting</div><div class="progress-track"><div class="progress-fill" style="background:var(--teal);width:0" data-w="88"></div></div><div class="progress-pct">88%</div></div>
+  <div class="progress-row"><div class="progress-label">Documentation</div><div class="progress-track"><div class="progress-fill" style="background:var(--teal);width:0" data-w="72"></div></div><div class="progress-pct">72%</div></div>
+  <div class="progress-row"><div class="progress-label">Meeting Summaries</div><div class="progress-track"><div class="progress-fill" style="background:var(--amber);width:0" data-w="80"></div></div><div class="progress-pct">80%</div></div>
+  <div class="progress-row"><div class="progress-label">Sprint Preparation</div><div class="progress-track"><div class="progress-fill" style="background:var(--amber);width:0" data-w="55"></div></div><div class="progress-pct">55%</div></div>
+  <div class="progress-row"><div class="progress-label">Risk Tracking</div><div class="progress-track"><div class="progress-fill" style="background:var(--purple);width:0" data-w="65"></div></div><div class="progress-pct">65%</div></div>
+
+  <!-- Positioning -->
+  <div class="insight-box" style="margin-top:28px">
+    <p><strong>Why This Matters for Clients:</strong> AI-augmented TPMs deliver faster reporting cycles, more proactive risk signals,
+    and richer documentation — without charging more hours. My OCI certification and AI Fundamentals background means
+    I can also PM the AI infrastructure itself: model deployment pipelines, GPU cost governance, and LLM integration projects.
+    This is the <strong>2026 TPM differentiator.</strong></p>
+  </div>
+
+  <!-- Engagement Types -->
+  <h3 class="section-heading">Ideal Engagement Types</h3>
+  <ul class="two-col-list">
+    <li>Fintech product build — payment gateway, wallet, lending API</li>
+    <li>Enterprise IT program management (PMO setup)</li>
+    <li>Agile transformation &amp; coaching for scaling teams</li>
+    <li>AI product development PM (LLM, ML, automation)</li>
+    <li>OCI / cloud migration program management</li>
+    <li>API integration project management</li>
+    <li>Risk management &amp; compliance PM (financial sector)</li>
+    <li>Distributed team delivery (EU + US East Coast overlap)</li>
+  </ul>
+
+  <div class="warning-box">
+    <p><strong>Timezone Advantage:</strong> Based in Addis Ababa (UTC+3) — perfect overlap with EU business hours
+    and solid overlap with US East Coast (EST/EDT). Available 8am–6pm EAT, covering London, Frankfurt, Dubai, and New York morning sessions without schedule strain.</p>
+  </div>
+</div>
+</section>
+
+<script>
+/* ─── THEME INIT (before paint) ──────────────────────────────── */
+(function() {
+  var saved = localStorage.getItem('tpm-theme');
+  if (saved === 'light') document.body.classList.add('light');
+})();
+
+/* ─── THEME TOGGLE ───────────────────────────────────────────── */
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  var isLight = document.body.classList.contains('light');
+  localStorage.setItem('tpm-theme', isLight ? 'light' : 'dark');
+  // Destroy and reinit charts so colors update
+  ['velocityChart','radarChart','riskChart','riskTimeChart'].forEach(function(id) {
+    if (window['_chart_' + id]) {
+      window['_chart_' + id].destroy();
+      window['_chart_' + id] = null;
+    }
+  });
+  // Only reinit charts that are currently visible
+  var active = document.querySelector('.section.active');
+  if (active) {
+    var id = active.id;
+    if (id === 'sprint')  initVelocityChart();
+    if (id === 'audit')   initRadarChart();
+    if (id === 'risk')    { initRiskChart(); initRiskTimeChart(); }
+  }
+}
+
+/* ─── SECTION NAVIGATION ─────────────────────────────────────── */
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(function(s) { s.classList.remove('active'); });
+  document.querySelectorAll('.nav-pill').forEach(function(p) { p.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Init charts on demand
+  setTimeout(function() {
+    if (id === 'sprint') initVelocityChart();
+    if (id === 'audit')  initRadarChart();
+    if (id === 'risk')   { initRiskChart(); initRiskTimeChart(); }
+    if (id === 'home')   animateBars();
+    if (id === 'audit')  animateUnc();
+  }, 100);
+}
+
+/* ─── AUDIT AREA TABS ────────────────────────────────────────── */
+function showAuditArea(event, id) {
+  document.querySelectorAll('.audit-area').forEach(function(a) { a.classList.remove('active'); });
+  document.querySelectorAll('.audit-nav-item').forEach(function(b) { b.classList.remove('active'); });
+  document.getElementById('area-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  setTimeout(animateUnc, 50);
+}
+
+/* ─── SKILL BAR ANIMATION ────────────────────────────────────── */
+function animateBars() {
+  document.querySelectorAll('.skill-bar-fill[data-w]').forEach(function(el) {
+    setTimeout(function() { el.style.width = el.dataset.w + '%'; }, 200);
+  });
+}
+
+/* ─── PROGRESS BAR ANIMATION ─────────────────────────────────── */
+function animateUnc() {
+  var active = document.querySelector('.audit-area.active');
+  if (!active) return;
+  active.querySelectorAll('.progress-fill[data-w]').forEach(function(el) {
+    setTimeout(function() { el.style.width = el.dataset.w + '%'; }, 100);
+  });
+  // Also trigger AI page progress bars
+  document.querySelectorAll('#ai .progress-fill[data-w]').forEach(function(el) {
+    setTimeout(function() { el.style.width = el.dataset.w + '%'; }, 100);
+  });
+}
+
+/* ─── CHART HELPERS ──────────────────────────────────────────── */
+function getCSSVar(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+/* ─── VELOCITY CHART ─────────────────────────────────────────── */
+function initVelocityChart() {
+  var canvas = document.getElementById('velocityChart');
+  if (!canvas) return;
+  if (window._chart_velocityChart) { window._chart_velocityChart.destroy(); }
+  var teal = getCSSVar('--teal');
+  var amber = getCSSVar('--amber');
+  var grid = getCSSVar('--chart-grid');
+  var tick = getCSSVar('--chart-tick');
+  window._chart_velocityChart = new Chart(canvas, {
+    type: 'bar',
+    data: {
+      labels: ['S1','S2','S3','S4','S5','S6','S7','S8'],
+      datasets: [
+        {
+          label: 'Planned SP',
+          data: [42,48,52,55,58,62,65,70],
+          backgroundColor: 'rgba(139,148,158,0.25)',
+          borderColor: tick,
+          borderWidth: 1,
+          borderRadius: 4,
+        },
+        {
+          label: 'Completed SP',
+          data: [38,45,51,54,57,60,63,69],
+          backgroundColor: teal + '99',
+          borderColor: teal,
+          borderWidth: 1,
+          borderRadius: 4,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: { labels: { color: tick, font: { family: 'DM Mono', size: 11 } } }
+      },
+      scales: {
+        x: { grid: { color: grid }, ticks: { color: tick, font: { family: 'DM Mono', size: 11 } } },
+        y: { grid: { color: grid }, ticks: { color: tick, font: { family: 'DM Mono', size: 11 } }, beginAtZero: true }
+      }
+    }
+  });
+}
+
+/* ─── RADAR CHART ────────────────────────────────────────────── */
+function initRadarChart() {
+  var canvas = document.getElementById('radarChart');
+  if (!canvas) return;
+  if (window._chart_radarChart) { window._chart_radarChart.destroy(); }
+  var teal = getCSSVar('--teal');
+  var amber = getCSSVar('--amber');
+  var tick = getCSSVar('--chart-tick');
+  var grid = getCSSVar('--chart-grid');
+  window._chart_radarChart = new Chart(canvas, {
+    type: 'radar',
+    data: {
+      labels: ['Ceremonies','Backlog Health','Velocity','Team Dynamics','Tooling'],
+      datasets: [
+        {
+          label: 'Current Score',
+          data: [3.2, 3.6, 3.8, 4.1, 3.4],
+          borderColor: teal,
+          backgroundColor: teal + '22',
+          pointBackgroundColor: teal,
+          pointRadius: 4,
+        },
+        {
+          label: 'Target (4.0)',
+          data: [4.0, 4.0, 4.0, 4.0, 4.0],
+          borderColor: amber,
+          backgroundColor: amber + '11',
+          borderDash: [5,5],
+          pointBackgroundColor: amber,
+          pointRadius: 3,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: { labels: { color: tick, font: { family: 'DM Mono', size: 11 } } }
+      },
+      scales: {
+        r: {
+          min: 0, max: 5,
+          grid: { color: grid },
+          ticks: { color: tick, backdropColor: 'transparent', font: { family: 'DM Mono', size: 10 }, stepSize: 1 },
+          pointLabels: { color: tick, font: { family: 'DM Mono', size: 11 } }
+        }
+      }
+    }
+  });
+}
+
+/* ─── RISK DISTRIBUTION CHART ────────────────────────────────── */
+function initRiskChart() {
+  var canvas = document.getElementById('riskChart');
+  if (!canvas) return;
+  if (window._chart_riskChart) { window._chart_riskChart.destroy(); }
+  var teal = getCSSVar('--teal');
+  var amber = getCSSVar('--amber');
+  var red = getCSSVar('--red');
+  var purple = getCSSVar('--purple');
+  var green = getCSSVar('--green');
+  var tick = getCSSVar('--chart-tick');
+  var grid = getCSSVar('--chart-grid');
+  window._chart_riskChart = new Chart(canvas, {
+    type: 'bar',
+    data: {
+      labels: ['Compliance','Technical','Security','Vendor','Scope','Resource','Budget','Governance','Quality'],
+      datasets: [{
+        label: 'Risk Score',
+        data: [20, 18, 16, 12, 12, 10, 8, 6, 6],
+        backgroundColor: [red+'cc',red+'cc',red+'cc',amber+'cc',amber+'cc',amber+'cc',purple+'cc',purple+'cc',green+'cc'],
+        borderRadius: 4,
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { color: grid }, ticks: { color: tick, font: { family: 'DM Mono', size: 10 } } },
+        y: { grid: { color: 'transparent' }, ticks: { color: tick, font: { family: 'DM Mono', size: 10 } } }
+      }
+    }
+  });
+}
+
+/* ─── RISK TREND CHART ───────────────────────────────────────── */
+function initRiskTimeChart() {
+  var canvas = document.getElementById('riskTimeChart');
+  if (!canvas) return;
+  if (window._chart_riskTimeChart) { window._chart_riskTimeChart.destroy(); }
+  var teal = getCSSVar('--teal');
+  var amber = getCSSVar('--amber');
+  var red = getCSSVar('--red');
+  var tick = getCSSVar('--chart-tick');
+  var grid = getCSSVar('--chart-grid');
+  window._chart_riskTimeChart = new Chart(canvas, {
+    type: 'line',
+    data: {
+      labels: ['Week 1','Week 3','Week 5','Week 7','Week 9','Week 11','Week 13'],
+      datasets: [
+        {
+          label: 'Critical',
+          data: [3, 3, 2, 2, 1, 1, 1],
+          borderColor: red, backgroundColor: red + '22',
+          tension: 0.4, fill: true, pointRadius: 4,
+        },
+        {
+          label: 'High',
+          data: [4, 4, 3, 3, 3, 2, 2],
+          borderColor: amber, backgroundColor: amber + '11',
+          tension: 0.4, fill: false, pointRadius: 4,
+        },
+        {
+          label: 'Medium/Low',
+          data: [11, 10, 9, 8, 8, 7, 6],
+          borderColor: teal, backgroundColor: teal + '11',
+          tension: 0.4, fill: false, pointRadius: 4,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: { legend: { labels: { color: tick, font: { family: 'DM Mono', size: 11 } } } },
+      scales: {
+        x: { grid: { color: grid }, ticks: { color: tick, font: { family: 'DM Mono', size: 10 } } },
+        y: { grid: { color: grid }, ticks: { color: tick, font: { family: 'DM Mono', size: 10 } }, beginAtZero: true }
+      }
+    }
+  });
+}
+
+/* ─── AI SECTION PROGRESS BARS ───────────────────────────────── */
+function animateAIBars() {
+  document.querySelectorAll('#ai .progress-fill[data-w]').forEach(function(el) {
+    setTimeout(function() { el.style.width = el.dataset.w + '%'; }, 150);
+  });
+}
+
+/* ─── HOME SECTION ANIMATION ON LOAD ─────────────────────────── */
+window.addEventListener('load', function() {
+  animateBars();
+  // Patch AI section to animate bars when shown
+  var origShow = showSection;
+  window.addEventListener('click', function() {});
+});
+
+/* ─── OVERRIDE showSection to also handle AI bars ─────────────── */
+var _origShowSection = showSection;
+showSection = function(id, btn) {
+  _origShowSection(id, btn);
+  if (id === 'ai') { setTimeout(animateAIBars, 300); }
+};
+</script>
+</body>
+</html>
