@@ -789,6 +789,29 @@ html.js .charter-panel[hidden] { display: none; }
 
 /* ─── SPIDER WEB BACKGROUND ──────────────────────────────────── */
 #web { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
+
+/* ─── ROLE RESPONSIBILITIES ──────────────────────────────────── */
+#experience .tl-content { flex: 1; min-width: 0; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 18px; margin-bottom: 14px; transition: border-color var(--transition); }
+#experience .tl-content:hover { border-color: var(--teal); }
+.role-list { margin: 10px 0 0 18px; color: var(--text-secondary); font-size: 0.86rem; line-height: 1.7; }
+.role-list li::marker { color: var(--teal); }
+.achievement-strip { padding: 0; margin-bottom: 0; }
+.role-more { margin-top: 10px; }
+.role-more summary { cursor: pointer; font-family: 'DM Mono', monospace; font-size: 0.76rem; color: var(--teal); }
+.role-tags { margin-top: 12px; }
+.fintech-case { margin-bottom: 20px; font-size: 0.9rem; line-height: 1.7; }
+.fintech-case h3 { font-family: 'Space Grotesk', sans-serif; margin: 8px 0; }
+.fintech-case p { margin-top: 8px; }
+/* ─── ROLE DETAIL ─────────────────────────────────────────────── */
+.role-summary { margin-top: 10px; font-size: 0.88rem; line-height: 1.7; color: var(--text-primary); }
+.role-more { margin-top: 12px; }
+.role-more summary { cursor: pointer; color: var(--teal); font-family: 'DM Mono', monospace; font-size: 0.78rem; }
+.proj-title { margin: 14px 0 8px; font-family: 'DM Mono', monospace; font-size: 0.72rem; text-transform: uppercase; color: var(--amber); }
+.proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 10px; }
+.proj { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; font-size: 0.82rem; line-height: 1.6; transition: border-color var(--transition), translate var(--transition); }
+.proj:hover { border-color: var(--amber); translate: 0 -3px; }
+.proj p { margin-top: 6px; color: var(--text-secondary); }
+.proj-note { margin-top: 10px; font-size: 0.8rem; color: var(--text-secondary); }
 </style>
 </head>
 <body>
@@ -867,18 +890,28 @@ html.js .charter-panel[hidden] { display: none; }
     </div>
   </div>
 
+  <!-- Key achievement -->
+  <div class="block" id="achievement">
+    <div class="section-label">Key achievements</div>
+    <p class="block-note"><strong>25+ technology projects</strong> managed and coordinated at Symbol Technologies Plc. Highlighted banking project:</p>
+    <p class="block-note"><strong>NIB International Bank S.C. compute infrastructure project · Technical Project Manager at Symbol Technologies Plc.</strong> Delivered a 6-month project with a team of 45 and a budget of about $2M, on time and on budget.</p>
+    <div class="stats-strip achievement-strip">
+      <div class="stat-card"><div class="stat-value">25+</div><div class="stat-label">Technology projects at Symbol Technologies</div></div>
+      <div class="stat-card"><div class="stat-value">45</div><div class="stat-label">Team members on the project</div></div>
+      <div class="stat-card"><div class="stat-value">~$2M</div><div class="stat-label">Project budget</div></div>
+      <div class="stat-card"><div class="stat-value">6 mo</div><div class="stat-label">Project duration</div></div>
+      <div class="stat-card"><div class="stat-value">On time</div><div class="stat-label">Delivered on schedule and on budget</div></div>
+    </div>
+  </div>
+
   <!-- Experience -->
   <div class="block" id="experience">
     <div class="section-label">Professional experience</div>
     <div class="timeline">
-      <div class="tl-item"><div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-label">March 2026 – Present</div><div class="tl-title">Technical Project Manager</div><div class="tl-desc">EagleLion System Technology Plc</div></div></div>
-      <div class="tl-item"><div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-label">January 2023 – April 2026</div><div class="tl-title">Project Manager</div><div class="tl-desc">Symbol Technologies Plc · Included work as Technical PM on a banking project</div></div></div>
-      <div class="tl-item"><div class="tl-spine"><div class="tl-dot amber"></div></div><div class="tl-content"><div class="tl-label">February 2022 – January 2023</div><div class="tl-title">IT Officer</div><div class="tl-desc">Professional Electronic Data Systems Plc</div></div></div>
+      <div class="tl-item"><div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-label">April 2026 – Present</div><div class="tl-title">Technical Project Manager</div><div class="tl-desc">EagleLion System Technology Plc</div><p class="role-summary">Responsible for coordinating technology projects across software development, fintech, digital banking, ERP solutions, and enterprise technology environments. Work closely with technical teams, clients, vendors, and business stakeholders to translate business requirements into structured delivery plans and support projects through implementation, testing, deployment, and handover.</p><details class="role-more" open><summary>Key responsibilities (10)</summary><ul class="role-list"><li>Lead project planning and delivery activities, including defining project scope, objectives, deliverables, timelines, milestones, and resource requirements.</li><li>Coordinate cross-functional teams, including software developers, QA engineers, infrastructure specialists, business analysts, and external technology partners.</li><li>Gather and analyze client and business requirements, translating them into actionable tasks, technical deliverables, and implementation plans.</li><li>Coordinate software development activities across the SDLC, from requirements gathering and development planning through testing, UAT, deployment, and production rollout.</li><li>Support fintech and digital banking initiatives, including coordination of banking system integrations, payment gateway integrations, and API-related implementation activities.</li><li>Monitor project schedules, task progress, dependencies, risks, and issues, ensuring potential delivery challenges are identified and escalated.</li><li>Facilitate communication between clients, technical teams, management, and vendors through regular meetings, progress updates, and project status reporting.</li><li>Coordinate testing, issue resolution, user acceptance testing, deployment readiness, and project handover activities.</li><li>Maintain project documentation, including project plans, meeting notes, action items, risk and issue logs, and progress reports.</li><li>Support continuous improvement in project coordination, team collaboration, and delivery processes.</li></ul></details></div></div>
+      <div class="tl-item"><div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-label">January 2023 – March 2026</div><div class="tl-title">Project Manager</div><div class="tl-desc">Symbol Technologies Plc</div><p class="role-summary">Managed and coordinated the successful delivery of 25+ technology projects during my tenure at Symbol Technologies Plc, covering enterprise ICT infrastructure, networking, data center solutions, cybersecurity, and banking technology environments. Coordinated multidisciplinary technical teams, clients, vendors, and stakeholders to deliver projects from initiation and planning through implementation, testing, commissioning, and final handover.</p><div class="proj-title">Selected projects</div><div class="proj-grid"><div class="proj"><strong>NIB International Bank S.C. – Compute Infrastructure Project</strong><p>Coordinated turnkey supply, installation, migration, commissioning, training, and knowledge-transfer activities.</p></div><div class="proj"><strong>Awash Insurance S.C. – Network Infrastructure Project</strong><p>Coordinated network infrastructure design, supply, implementation, training, and commissioning activities.</p></div><div class="proj"><strong>Ethiopian Shipping and Logistics – Network &amp; Security Infrastructure Project (Lot 1)</strong><p>Coordinated design, supply, implementation, training, and commissioning activities.</p></div></div><p class="proj-note">These projects received formal recognition from the respective organizations.</p><details class="role-more"><summary>Key responsibilities and achievements (12)</summary><ul class="role-list"><li>Successfully managed and coordinated the delivery of more than 25 technology projects across different clients and business sectors.</li><li>Led project initiation, requirements gathering, scope definition, planning, scheduling, execution monitoring, and project closure.</li><li>Coordinated cross-functional technical teams, vendors, subcontractors, and suppliers to ensure effective project implementation.</li><li>Managed client relationships and stakeholder communication, ensuring project requirements, expectations, and deliverables remained aligned.</li><li>Oversaw enterprise ICT infrastructure projects involving LAN/WAN networking, data center infrastructure, compute and storage systems, virtualization, and cybersecurity solutions.</li><li>Coordinated turnkey project activities, including solution design, procurement, equipment delivery, installation, configuration, integration, testing, and commissioning.</li><li>Monitored project schedules, milestones, resource utilization, dependencies, risks, and issues to maintain delivery progress.</li><li>Conducted project progress meetings, prepared status reports, tracked action items, and escalated implementation challenges.</li><li>Coordinated technical testing, quality validation, client acceptance, and resolution of implementation issues.</li><li>Organized end-user and technical staff training, knowledge transfer, technical documentation, and formal project handover.</li><li>Supported banking and financial-sector technology projects, coordinating technical implementation activities and communication between stakeholders.</li><li>Contributed to successful project delivery for major organizations, including NIB International Bank, Awash Insurance, and Ethiopian Shipping and Logistics.</li></ul></details></div></div>
+      <div class="tl-item"><div class="tl-spine"><div class="tl-dot amber"></div></div><div class="tl-content"><div class="tl-label">February 2022 – January 2023</div><div class="tl-title">IT Officer</div><div class="tl-desc">Professional Electronic Data Systems Plc</div><p class="role-summary">Provided IT operational and technical support, with responsibilities involving ERP implementation, system configuration, database monitoring, troubleshooting, and user support. Worked with business users and technical stakeholders to support reliable operation and effective use of enterprise information systems.</p><details class="role-more"><summary>Key responsibilities (10)</summary><ul class="role-list"><li>Supported ERP system implementation, configuration, deployment, and ongoing user support.</li><li>Assisted with understanding business and user requirements and translating them into system configuration and support activities.</li><li>Provided technical assistance to users, helping resolve ERP-related issues and improve day-to-day system usage.</li><li>Monitored and maintained enterprise databases to support system availability, data consistency, and operational reliability.</li><li>Assisted with database configuration, monitoring, troubleshooting, and routine maintenance activities.</li><li>Investigated software and system issues, identified potential causes, and coordinated appropriate troubleshooting and resolution.</li><li>Supported system testing and validation following configuration changes and implementation activities.</li><li>Assisted users with system-related questions, operational challenges, and technical problems.</li><li>Maintained technical documentation and supported IT operational activities.</li><li>Coordinated with relevant technical personnel to address system issues and support business continuity.</li></ul></details></div></div>
     </div>
-    <!-- CASE STUDY TEMPLATE (hidden). Copy outside this comment and fill with real details only.
-    <div class="info-card"><div class="info-card-label">Case study · Employer · Year</div>
-      <div class="info-card-value">Scope: ... | My coordination role: ... | Implementation: ... | Commissioning: ... | Training: ... | Handover: ...</div></div>
-    -->
   </div>
 
   <div class="block" style="margin-bottom:16px"><div class="section-label" style="margin:0">Technical project management skills</div></div>
@@ -932,6 +965,15 @@ html.js .charter-panel[hidden] { display: none; }
   <div class="portfolio-section" id="sample-work" style="scroll-margin-top:110px">
     <div class="section-label" style="margin-bottom:20px;">Sample work</div>
     <p class="block-note">Fictional examples that show how I structure deliverables. They are not my professional project results: organizations, figures and outcomes are invented.</p>
+    <div class="info-card fintech-case">
+      <div class="info-card-label">Fintech case study · Fictional example · not work done at any of my employers</div>
+      <h3>Wallet-to-bank transfers for Example Bank</h3>
+      <p><strong>Challenge:</strong> transfers were slow, and failed payments were reconciled by hand.</p>
+      <p><strong>Approach I would lead:</strong></p>
+      <ul class="role-list"><li>Agree API, retry and reversal rules with the bank before the build starts</li><li>Test failure and timeout cases in the bank sandbox</li><li>Automate daily reconciliation and release to a pilot group first</li></ul>
+      <p><strong>Sample results (invented figures):</strong></p>
+      <ul class="role-list"><li>Failed transfers down from 4% to 1%</li><li>Reconciliation time down from 2 days to same day</li><li>Live with 1 partner bank in 6 months</li></ul>
+    </div>
     <div class="filters" role="group" aria-label="Filter sample work">
       <button type="button" class="filter active" data-filter="all" aria-pressed="true">All</button>
       <button type="button" class="filter" data-filter="sprint charter" aria-pressed="false">Delivery &amp; planning</button>
